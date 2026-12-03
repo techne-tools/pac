@@ -4,7 +4,7 @@ set -euo pipefail
 INPUT=$(cat)
 TOOL_NAME=$(echo "$INPUT" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('tool_name',''))" 2>/dev/null || echo "")
 NOISY_TOOLS="read_file|list_directory|ls|search_files|browser_snapshot"
-if echo "$TOOL_NAME" | grep -qE "^($NOISY_TOOLS)$"; then exit 0; fi
+if grep -qE "^($NOISY_TOOLS)$" <<< "$TOOL_NAME"; then exit 0; fi
 PAC_STATE=$(cat ~/.hermes/pac/rate-state.json 2>/dev/null || echo '{}')
 COOLDOWN_UNTIL=$(echo "$PAC_STATE" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('cooldown_until') or '')" 2>/dev/null || echo "")
 if [ -n "$COOLDOWN_UNTIL" ]; then
